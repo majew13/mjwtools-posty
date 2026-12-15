@@ -15,7 +15,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style></head><body>
 <style>
 header{display:flex;align-items:center;gap:14px;padding:16px max(2vw,16px);border-bottom:1px solid var(--line);background:var(--card)}
-header img{height:30px}
+header img{height:30px;display:block}
 header h1{margin:0;font:400 34px/1 var(--disp);letter-spacing:.02em}
 header p{margin:0 0 0 auto;color:var(--mute);font-size:14px}
 main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;padding:20px max(2vw,16px);max-width:1400px;margin:0 auto}
@@ -23,14 +23,15 @@ main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;p
 .pan{display:flex;flex-direction:column;gap:14px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .box h2{margin:0 0 10px;font:700 16px var(--txt)}
-label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+label,.lb{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
 .hint{color:var(--mute);font-size:13px;margin:4px 0 0}
 input[type=text],input[type=number],select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;font-size:16px}
 textarea{resize:vertical;min-height:84px;line-height:1.4}
 input[type=range]{width:100%;accent-color:var(--or)}
 input[type=checkbox]{accent-color:var(--or);width:20px;height:20px}
+input[type=color]{width:56px;height:44px;border:2px solid var(--or);border-radius:10px;background:var(--card);padding:3px;cursor:pointer}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:var(--bg);padding:5px;border-radius:12px}
-.seg button{min-height:40px;border:0;border-radius:9px;background:transparent;font-weight:700;cursor:pointer}
+.seg button{min-height:40px;border:0;border-radius:9px;background:transparent;font-weight:700;cursor:pointer;padding:0 6px}
 .seg button[aria-pressed=true]{background:var(--or);color:var(--orInk)}
 .btn{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--or);background:transparent;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn:hover{background:var(--orT)}
@@ -40,8 +41,17 @@ input[type=checkbox]{accent-color:var(--or);width:20px;height:20px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .row>*{flex:1 1 auto}
 .chk{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;margin-top:12px}
+.rng{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;align-items:center}
+.rng input[type=number]{min-height:38px;padding:4px 8px}
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 44px;gap:6px;align-items:center;padding:6px 8px;margin:0 -8px;border-radius:10px}
+.pos.on{background:var(--orT)}
+.pos b{font-size:14px;cursor:pointer}
+.pos input{min-height:38px;padding:4px 8px}
+.pos button{min-height:38px;padding:0}
+.reset{border-color:var(--warn)}
+.reset .btn{width:100%}
 </style>
-<header><a href="../" aria-label="MJW Tools – strona główna" style="display:flex"><img id="hlogo" alt="MW"></a><h1>GENERATOR GRAFIK</h1><p>Posty 4:5 · PNG 2160×2700</p></header>
+<header><a href="../" aria-label="MJW Tools – strona główna"><img id="hlogo" alt="MW"></a><h1>GENERATOR GRAFIK</h1><p>Posty 4:5 · PNG 2160×2700</p></header>
 <main>
 <section class="pan">
  <div class="box">
@@ -49,15 +59,16 @@ input[type=checkbox]{accent-color:var(--or);width:20px;height:20px}
   <div class="row"><button class="btn sm" data-preset="0">Wszystkie narzędzia</button><button class="btn sm" data-preset="1">Kreator etykiet</button></div>
   <label for="mine">Moje szablony</label>
   <div class="row"><select id="mine"><option value="">— wybierz —</option></select><button class="btn sm" id="saveT">Zapisz obecny</button><button class="btn sm del" id="delT">Usuń</button></div>
+  <div class="row" id="nameBox" hidden style="margin-top:8px"><input type="text" id="tname" placeholder="Nazwa szablonu" aria-label="Nazwa szablonu"><button class="btn sm pri" id="tok">Zapisz</button></div>
  </div>
  <div class="box">
   <h2>Wygląd</h2>
-  <label>Wersja</label>
+  <span class="lb">Kolorystyka tekstów i scyzoryka</span>
   <div class="seg" id="theme"><button data-v="dark">Ciemna</button><button data-v="light">Jasna</button></div>
-  <label>Scyzoryk</label>
-  <div class="seg" id="variant"><button data-v="fan">Wachlarz ostrzy</button><button data-v="single">Jedno ostrze</button></div>
-  <label for="ky">Położenie scyzoryka w pionie</label>
-  <input type="range" id="ky" min="-140" max="140" step="5">
+  <span class="lb">Tło</span>
+  <div class="seg" id="bg"><button data-v="auto">Jak kolorystyka</button><button data-v="color">Własny kolor</button><button data-v="none">Bez tła</button></div>
+  <div class="row" id="bgRow" style="margin-top:8px"><input type="color" id="bgColor" aria-label="Kolor tła"><span class="hint" id="bgHex" style="flex:9 1 auto;margin:0"></span></div>
+  <p class="hint" id="bgHint"></p>
  </div>
  <div class="box">
   <h2>Teksty</h2>
@@ -65,18 +76,36 @@ input[type=checkbox]{accent-color:var(--or);width:20px;height:20px}
   <textarea id="head" rows="3"></textarea>
   <p class="hint">Każda linia osobno (Enter). Wyróżnione słowa w gwiazdkach: *każde*.</p>
   <label for="hs">Wielkość nagłówka</label>
-  <input type="range" id="hs" min="60" max="112" step="1">
+  <div class="rng"><input type="range" id="hs" min="48" max="130" step="1" data-path="hs"><input type="number" min="48" max="130" data-path="hs" aria-label="Wielkość nagłówka"></div>
   <label for="sub">Podtytuł</label>
   <textarea id="sub" rows="2"></textarea>
   <label for="link">Tekst na pomarańczowym przycisku</label>
   <input type="text" id="link">
  </div>
  <div class="box">
+  <h2>Scyzoryk</h2>
+  <div class="seg" id="variant"><button data-v="fan">Wachlarz</button><button data-v="single">Jedno ostrze</button><button data-v="closed">Zamknięty</button></div>
+  <label>Obrót (°)</label>
+  <div class="rng"><input type="range" min="-180" max="180" step="1" data-path="knife.rot" aria-label="Obrót"><input type="number" min="-180" max="180" data-path="knife.rot" aria-label="Obrót w stopniach"></div>
+  <label>Pochylenie w poziomie (°)</label>
+  <div class="rng"><input type="range" min="-45" max="45" step="1" data-path="knife.skx" aria-label="Pochylenie w poziomie"><input type="number" min="-45" max="45" data-path="knife.skx" aria-label="Pochylenie w poziomie w stopniach"></div>
+  <label>Pochylenie w pionie (°)</label>
+  <div class="rng"><input type="range" min="-45" max="45" step="1" data-path="knife.sky" aria-label="Pochylenie w pionie"><input type="number" min="-45" max="45" data-path="knife.sky" aria-label="Pochylenie w pionie w stopniach"></div>
+  <label>Wielkość (%)</label>
+  <div class="rng"><input type="range" min="40" max="160" step="1" data-path="knife.scale" aria-label="Wielkość"><input type="number" min="40" max="160" data-path="knife.scale" aria-label="Wielkość w procentach"></div>
+  <div class="row" style="margin-top:10px"><button class="btn sm" id="knReset">Wyprostuj scyzoryk</button></div>
+ </div>
+ <div class="box">
   <h2>Ostrza</h2>
   <p class="hint" id="bhint"></p>
   <div id="blades"></div>
   <div class="row" style="margin-top:10px"><button class="btn sm" id="addB">+ Dodaj ostrze</button><button class="btn sm" id="autoB">Rozłóż równo</button></div>
-  <div class="chk"><input type="checkbox" id="ghost"><label for="ghost" style="margin:0">Puste ostrze „Kolejne wkrótce”</label></div>
+  <div class="chk" id="ghostRow"><input type="checkbox" id="ghost"><label for="ghost" style="margin:0">Puste ostrze „Kolejne wkrótce”</label></div>
+ </div>
+ <div class="box">
+  <h2>Położenie elementów</h2>
+  <p class="hint" style="margin:0 0 8px">Przeciągnij element na podglądzie albo wpisz przesunięcie w pikselach (X w prawo, Y w dół). Zaznaczony element przesuwasz też strzałkami (z Shift o 10). Przy środku i lewym marginesie element sam się przyciąga.</p>
+  <div id="posList"></div>
  </div>
  <div class="box">
   <h2>Fonty marki (opcjonalnie)</h2>
@@ -85,15 +114,21 @@ input[type=checkbox]{accent-color:var(--or);width:20px;height:20px}
   <label for="fT">Font tekstu</label><div class="row"><input type="file" id="fT" accept=".ttf,.otf,.woff,.woff2"><button class="btn sm del" data-fclear="UTxt">Usuń</button></div>
   <p class="hint" id="fmsg"></p>
  </div>
+ <div class="box reset">
+  <h2>Zerowanie</h2>
+  <p class="hint" style="margin:0 0 10px">Przywraca oryginalne ustawienia wszystkich opcji (szablon „Wszystkie narzędzia”, położenia, obrót, tło). Twoje zapisane szablony i wgrane fonty zostają.</p>
+  <button class="btn del" id="resetAll">Zeruj wszystkie ustawienia</button>
+ </div>
 </section>
 <style>
 .pv{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:12px}
 @media(max-width:860px){.pv{position:static}}
-.pv canvas{width:100%;max-width:640px;aspect-ratio:4/5;border-radius:12px;border:1px solid var(--line);background:#ddd;display:block;margin:0 auto}
+.pv canvas{width:100%;max-width:640px;aspect-ratio:4/5;border-radius:12px;border:1px solid var(--line);display:block;margin:0 auto;touch-action:none;cursor:default;background:#ddd}
+.pv canvas.chk{background:repeating-conic-gradient(#cfcfcc 0 25%,#f4f4f1 0 50%) 0 0/24px 24px}
 .pv .row{max-width:640px;margin:0 auto;width:100%}
 #out{max-width:640px;margin:0 auto;width:100%}
 #out img{width:100%;border-radius:12px}
-#msg{color:var(--mute);font-size:14px;text-align:center}
+#msg{color:var(--mute);font-size:14px;text-align:center;margin:0}
 .brow{border-top:1px solid var(--line);padding:12px 0}
 .brow:first-child{border-top:0;padding-top:0}
 .brow .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -102,9 +137,10 @@ input[type=checkbox]{accent-color:var(--or);width:20px;height:20px}
 .brow .tools b{margin-right:auto;font-size:13px;color:var(--mute)}
 </style>
 <section class="pv">
- <canvas id="cv" width="2160" height="2700" aria-label="Podgląd grafiki"></canvas>
+ <canvas id="cv" width="2160" height="2700" tabindex="0" aria-label="Podgląd grafiki. Przeciągnij element, aby go przesunąć."></canvas>
  <div class="row"><button class="btn pri" id="dl">Pobierz PNG</button></div>
  <p id="msg"></p>
+ <div class="row" id="showRow" hidden><button class="btn sm" id="showImg">Nie pobrało się? Pokaż obraz do zapisania</button></div>
  <div id="out"></div>
 </section>
 </main>
@@ -122,27 +158,38 @@ const fontsReady=Promise.all([
  new FontFace('Anton',`url(${ASSET.anL})`,{unicodeRange:RL}),new FontFace('Anton',`url(${ASSET.anX})`,{unicodeRange:RX}),
  new FontFace('QF',`url(${ASSET.qL})`,{unicodeRange:RL,weight:'400 700'}),new FontFace('QF',`url(${ASSET.qX})`,{unicodeRange:RX,weight:'400 700'})
 ].map(f=>f.load().then(x=>document.fonts.add(x)).catch(()=>{})));
-let USER={UDisp:false,UTxt:false};
+const USER={UDisp:false,UTxt:false};
 const DISP=()=>USER.UDisp?'"UDisp",Anton':'Anton';
 const TXT=()=>USER.UTxt?'"UTxt",QF':'QF';
 
 const ICONS={brak:'Bez ikony',etykieta:'Etykieta',qr:'Kod QR',ean:'Kod kreskowy',marza:'Procent',waluty:'Waluty',paleta:'Paleta',wiz:'Pudełko 3D',kalkulator:'Kalkulator',dokument:'Dokument',obraz:'Obraz',kalendarz:'Kalendarz',tekst:'Tekst',klodka:'Kłódka'};
 const SHAPES={knife:'Nóż',saw:'Piła',screw:'Śrubokręt',file:'Pilnik'};
+const ELS={logo:'Logo i TOOLS',head:'Nagłówek',sub:'Podtytuł',knife:'Scyzoryk',cta:'Przycisk'};
+const BASE={bg:'auto',bgColor:'#2B2F2D',knife:{rot:0,skx:0,sky:0,scale:100},pos:{logo:{x:0,y:0},head:{x:0,y:0},sub:{x:0,y:0},knife:{x:0,y:0},cta:{x:0,y:0}}};
 const PRESETS=[
- {theme:'dark',variant:'fan',head:'Scyzoryk,\nw którym *każde*\nostrze działa',hs:92,sub:'Darmowe narzędzia online dla firm i sprzedawców. W jednym miejscu.',link:'mjwtools.pl',ghost:true,ky:0,blades:[
+ {theme:'dark',variant:'fan',head:'Scyzoryk,\nw którym *każde*\nostrze działa',hs:92,sub:'Darmowe narzędzia online dla firm i sprzedawców. W jednym miejscu.',link:'mjwtools.pl',ghost:true,blades:[
   {l1:'Paletowanie',l2:'',icon:'paleta',shape:'saw',ang:-154},{l1:'Kalkulator',l2:'marży',icon:'marza',shape:'knife',ang:-128},{l1:'Generator',l2:'kodów QR',icon:'qr',shape:'screw',ang:-102},
   {l1:'Generator',l2:'EAN-13',icon:'ean',shape:'knife',ang:-78},{l1:'Przelicznik',l2:'walut NBP',icon:'waluty',shape:'file',ang:-52},{l1:'Wizualizacje',l2:'3D',icon:'wiz',shape:'knife',ang:-26}]},
- {theme:'light',variant:'single',head:'Tworzenie prostych\netykiet nigdy nie było\n*przyjemniejsze*',hs:88,sub:'Darmowy kreator etykiet dla firm i sprzedawców.\nProsto, szybko i bez rejestracji.',link:'mjwtools.pl/etykiety',ghost:true,ky:0,blades:[
+ {theme:'light',variant:'single',head:'Tworzenie prostych\netykiet nigdy nie było\n*przyjemniejsze*',hs:88,sub:'Darmowy kreator etykiet dla firm i sprzedawców.\nProsto, szybko i bez rejestracji.',link:'mjwtools.pl/etykiety',ghost:true,blades:[
   {l1:'Kreator',l2:'etykiet',icon:'etykieta',shape:'knife',ang:-30}]}
 ];
 const clone=o=>JSON.parse(JSON.stringify(o));
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
-let S=store.get('mjwgen-state',null)||clone(PRESETS[0]);
+function norm(s){
+ s=s||{};const n=Object.assign(clone(PRESETS[0]),clone(BASE),clone(s));
+ n.knife=Object.assign(clone(BASE.knife),s.knife||{});
+ n.pos={};for(const k in BASE.pos)n.pos[k]=Object.assign({x:0,y:0},(s.pos||{})[k]||{});
+ if('ky' in s){n.pos.knife.y+=(+s.ky||0);delete n.ky}
+ if(!['fan','single','closed'].includes(n.variant))n.variant='fan';
+ if(!Array.isArray(n.blades))n.blades=[];
+ return n;
+}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
+let S=norm(store.get('mjwgen-state',null)||PRESETS[0]);
+let SEL=null,GUIDE=[],BOX={};
 
 /* ---------- rysowanie ---------- */
 const cv=$('cv'),ctx=cv.getContext('2d');
-const INK='#1B1D1C';
-const PI=Math.PI;
+const INK='#1B1D1C',PI=Math.PI,rad=d=>d*PI/180;
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 const ICON={
  brak(){},
@@ -172,9 +219,9 @@ function bladePath(k,L,W){
 function steel(y0,y1){const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#F2F3F1');g.addColorStop(.45,'#C8CCC8');g.addColorStop(.55,'#B4B8B4');g.addColorStop(1,'#8C918D');return g}
 let SH=.55;
 function shadow(on){if(on){ctx.shadowColor=`rgba(0,0,0,${SH})`;ctx.shadowBlur=56;ctx.shadowOffsetY=20}else{ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0}}
-function up(s){return String(s||'').toLocaleUpperCase('pl')}
+const up=s=>String(s||'').toLocaleUpperCase('pl');
 function drawBlade(b,px,HY,L,W,base,lead,start,single){
- ctx.save();ctx.translate(px,HY);ctx.rotate(b.ang*PI/180);
+ ctx.save();ctx.translate(px,HY);ctx.rotate(rad(b.ang));
  const p=new Path2D(bladePath(b.shape,L,W));
  shadow(true);ctx.fillStyle=steel(-W/2,W/2);ctx.fill(p);shadow(false);
  ctx.lineWidth=1.5;ctx.strokeStyle='#6E736F';ctx.stroke(p);
@@ -191,86 +238,153 @@ function drawBlade(b,px,HY,L,W,base,lead,start,single){
  ctx.letterSpacing='0px';ctx.restore();
 }
 function words(src){
- const out=[];src.split('\n').forEach((line,li)=>{const row=[];let hi=false;line.split(/(\*)/).forEach(t=>{if(t==='*'){hi=!hi;return}t.split(/\s+/).filter(Boolean).forEach(w=>row.push({t:w,hi}))});out.push(row)});return out;
+ return src.split('\n').map(line=>{const row=[];let hi=false;line.split(/(\*)/).forEach(t=>{if(t==='*'){hi=!hi;return}t.split(/\s+/).filter(Boolean).forEach(w=>row.push({t:w,hi}))});return row});
 }
 function wrap(rows,max){
  const sp=ctx.measureText(' ').width,lines=[];
  rows.forEach(row=>{let cur=[],w=0;row.forEach(o=>{const ww=ctx.measureText(o.t).width;if(cur.length&&w+sp+ww>max){lines.push(cur);cur=[];w=0}w+=(cur.length?sp:0)+ww;cur.push(o)});lines.push(cur)});
  return lines;
 }
-function draw(){
- const dark=S.theme==='dark',fan=S.variant==='fan';
+function geo(){
+ const v=S.variant;
+ return v==='fan'?{HY:1000,PL:390,PR:690,L:380,W:88,ext:110,base:19,lead:23,start:155,bb:[20,560,1060,1090]}
+  :{HY:975,PL:160,PR:540,L:480,W:112,ext:62,base:27,lead:31,start:90,bb:v==='single'?[90,700,1030,1060]:[90,895,620,1060]};
+}
+function knifeM(G){
+ const cx=(G.PL+G.PR)/2,cy=G.HY,K=S.knife,s=(+K.scale||100)/100,P=S.pos.knife;
+ return new DOMMatrix().translate(cx+P.x,cy+P.y).rotate(+K.rot||0).multiply(new DOMMatrix([1,Math.tan(rad(+K.sky||0)),Math.tan(rad(+K.skx||0)),1,0,0])).scale(s,s).translate(-cx,-cy);
+}
+function draw(ov){
+ const dark=S.theme==='dark',v=S.variant;
  const C=dark?{b0:'#1F2120',b1:'#111111',logo:LW,ink:'#EEF0EE',main:'#EEF0EE',hi:'#9AA29D',sub:'#C9CDC9',gh:'#9AA29D',gf:'rgba(255,255,255,.03)'}
             :{b0:'#FFFFFF',b1:'#F4F4F1',logo:LB,ink:'#111111',main:'#9AA09C',hi:'#111111',sub:'#3E4340',gh:'#9AA09C',gf:'rgba(0,0,0,.02)'};
- SH=dark?.55:.22;
- ctx.setTransform(2,0,0,2,0,0);ctx.letterSpacing='0px';
- ctx.fillStyle=C.b1;ctx.fillRect(0,0,1080,1350);
- const gy=(fan?.62:.66)*1350+(+S.ky||0),rg=ctx.createRadialGradient(540,gy,0,540,gy,640);rg.addColorStop(0,C.b0);rg.addColorStop(1,C.b1);ctx.fillStyle=rg;ctx.fillRect(0,0,1080,1350);
+ SH=dark?.55:.22;BOX={};
+ const P=S.pos,G=geo(),M=knifeM(G);
+ ctx.setTransform(2,0,0,2,0,0);ctx.letterSpacing='0px';ctx.clearRect(0,0,1080,1350);
+ cv.classList.toggle('chk',S.bg==='none');
+ if(S.bg==='auto'){ctx.fillStyle=C.b1;ctx.fillRect(0,0,1080,1350);const gp=M.transformPoint({x:540,y:(v==='fan'?.62:.66)*1350}),rg=ctx.createRadialGradient(gp.x,gp.y,0,gp.x,gp.y,640);rg.addColorStop(0,C.b0);rg.addColorStop(1,C.b1);ctx.fillStyle=rg;ctx.fillRect(0,0,1080,1350)}
+ else if(S.bg==='color'){ctx.fillStyle=S.bgColor||'#2B2F2D';ctx.fillRect(0,0,1080,1350)}
  // logo + TOOLS
- if(C.logo.complete)ctx.drawImage(C.logo,64,56,44*705/355,44);
- ctx.fillStyle=C.ink;ctx.textBaseline='middle';ctx.textAlign='left';ctx.font=`34px ${DISP()}`;ctx.letterSpacing='1px';ctx.fillText('TOOLS',64+44*705/355+18,79);
+ const lw=44*705/355;ctx.save();ctx.translate(P.logo.x,P.logo.y);
+ if(C.logo.complete)ctx.drawImage(C.logo,64,56,lw,44);
+ ctx.fillStyle=C.ink;ctx.textBaseline='middle';ctx.textAlign='left';ctx.font=`34px ${DISP()}`;ctx.letterSpacing='1px';ctx.fillText('TOOLS',64+lw+18,79);
+ BOX.logo=[64+P.logo.x,52+P.logo.y,lw+18+ctx.measureText('TOOLS').width,52];ctx.restore();ctx.letterSpacing='0px';
  // nagłówek
  const hs=+S.hs||92,lh=hs*1.18;ctx.font=`${hs}px ${DISP()}`;ctx.letterSpacing=(hs*.02)+'px';ctx.textBaseline='alphabetic';
- const hl=wrap(words(up(S.head)),952),cap=ctx.measureText('H').actualBoundingBoxAscent,sp=ctx.measureText(' ').width;
- hl.forEach((ln,i)=>{let x=64;const y=160+lh*(i+.5)+cap/2;ln.forEach(o=>{ctx.fillStyle=o.hi?C.hi:C.main;ctx.fillText(o.t,x,y);x+=ctx.measureText(o.t).width+sp})});
+ const hl=wrap(words(up(S.head)),952),cap=ctx.measureText('H').actualBoundingBoxAscent,sp=ctx.measureText(' ').width;let hw=0;
+ hl.forEach((ln,i)=>{let x=64+P.head.x;const y=160+P.head.y+lh*(i+.5)+cap/2;ln.forEach((o,j)=>{ctx.fillStyle=o.hi?C.hi:C.main;ctx.fillText(o.t,x,y);x+=ctx.measureText(o.t).width+(j<ln.length-1?sp:0)});hw=Math.max(hw,x-64-P.head.x)});
+ if(String(S.head).trim())BOX.head=[64+P.head.x,160+P.head.y+lh*.5-cap/2-6,hw,lh*(hl.length-1)+cap+12];
  // podtytuł
- let y=160+hl.length*lh+26;ctx.font=`30px ${TXT()}`;ctx.letterSpacing='0px';ctx.textBaseline='middle';ctx.fillStyle=C.sub;
- wrap(words(String(S.sub||'').replace(/\*/g,'')),952).forEach((ln,i)=>ctx.fillText(ln.map(o=>o.t).join(' '),64,y+42*(i+.5)));
+ const sy=160+hl.length*lh+26+P.sub.y;ctx.font=`30px ${TXT()}`;ctx.letterSpacing='0px';ctx.textBaseline='middle';ctx.fillStyle=C.sub;let sw=0;
+ const sl=wrap(words(String(S.sub||'').replace(/\*/g,'')),952);
+ sl.forEach((ln,i)=>{const t=ln.map(o=>o.t).join(' ');ctx.fillText(t,64+P.sub.x,sy+42*(i+.5));sw=Math.max(sw,ctx.measureText(t).width)});
+ if(String(S.sub).trim())BOX.sub=[64+P.sub.x,sy,sw,42*sl.length];
  // scyzoryk
- const ky=+S.ky||0;
- const G=fan?{HY:1000+ky,PL:390,PR:690,L:380,W:88,ext:110,base:19,lead:23,start:155}:{HY:975+ky,PL:160,PR:540,L:480,W:112,ext:62,base:27,lead:31,start:90};
  const{HY,PL,PR,L,W,ext}=G;
- if(fan){
+ ctx.save();ctx.setTransform(new DOMMatrix([2,0,0,2,0,0]).multiply(M));
+ if(v==='fan'){
   if(S.ghost){ctx.save();const gx=(PL+PR)/2;const p=new Path2D(`M ${gx-44} ${HY} L ${gx-44} ${HY-250} Q ${gx-44} ${HY-278} ${gx-16} ${HY-278} L ${gx+16} ${HY-278} Q ${gx+44} ${HY-278} ${gx+44} ${HY-250} L ${gx+44} ${HY} Z`);
    ctx.fillStyle=C.gf;ctx.fill(p);ctx.setLineDash([10,9]);ctx.lineWidth=3;ctx.strokeStyle=C.gh;ctx.stroke(p);ctx.setLineDash([]);
-   ctx.fillStyle=C.gh;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`700 44px ${TXT()}`;ctx.fillText('+',gx,HY-218);ctx.font=`700 15px ${TXT()}`;ctx.letterSpacing='1px';ctx.fillText('KOLEJNE',gx,HY-186);ctx.fillText('WKRÓTCE',gx,HY-166);ctx.restore();ctx.letterSpacing='0px'}
+   ctx.fillStyle=C.gh;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`700 44px ${TXT()}`;ctx.fillText('+',gx,HY-218);ctx.font=`700 15px ${TXT()}`;ctx.letterSpacing='1px';ctx.fillText('KOLEJNE',gx,HY-186);ctx.fillText('WKRÓTCE',gx,HY-166);ctx.letterSpacing='0px';ctx.restore()}
   S.blades.forEach(b=>drawBlade(b,b.ang<-90?PL:PR,HY,L,W,G.base,G.lead,G.start,false));
  }else{
   [[-14,PL+40,PR-30],[-7,PL+10,PR+10]].forEach(([dy,x1,x2])=>{const yy=HY-62+dy;rr(x1,yy,x2-x1,40,14);shadow(true);ctx.fillStyle=steel(yy,yy+40);ctx.fill();shadow(false);ctx.lineWidth=1.5;ctx.strokeStyle='#8C918D';ctx.stroke()});
-  if(S.blades[0])drawBlade(S.blades[0],PR,HY,L,W,G.base,G.lead,G.start,true);
+  if(v==='single'&&S.blades[0])drawBlade(S.blades[0],PR,HY,L,W,G.base,G.lead,G.start,true);
  }
- // rękojeść
- const hx=PL-ext,hw=PR-PL+2*ext,hg=ctx.createLinearGradient(0,HY-62,0,HY+62);
+ const hx=PL-ext,hw2=PR-PL+2*ext,hg=ctx.createLinearGradient(0,HY-62,0,HY+62);
  if(dark){hg.addColorStop(0,'#FFFFFF');hg.addColorStop(.6,'#F1F1EE');hg.addColorStop(1,'#D6D7D2')}else{hg.addColorStop(0,'#3A3D3B');hg.addColorStop(.25,'#1C1E1D');hg.addColorStop(1,'#0B0B0B')}
- rr(hx,HY-62,hw,124,62);shadow(true);ctx.fillStyle=hg;ctx.fill();shadow(false);ctx.lineWidth=2;ctx.strokeStyle=dark?'#BFC2BD':'#000';ctx.stroke();
- if(dark){rr(hx+20,HY-50,hw-40,10,5);ctx.fillStyle='rgba(255,255,255,.8)'}else{rr(hx+22,HY-52,hw-44,8,4);ctx.fillStyle='rgba(255,255,255,.12)'}ctx.fill();
+ rr(hx,HY-62,hw2,124,62);shadow(true);ctx.fillStyle=hg;ctx.fill();shadow(false);ctx.lineWidth=2;ctx.strokeStyle=dark?'#BFC2BD':'#000';ctx.stroke();
+ if(dark){rr(hx+20,HY-50,hw2-40,10,5);ctx.fillStyle='rgba(255,255,255,.8)'}else{rr(hx+22,HY-52,hw2-44,8,4);ctx.fillStyle='rgba(255,255,255,.12)'}ctx.fill();
  [PL,PR].forEach(x=>{ctx.beginPath();ctx.arc(x,HY,17,0,2*PI);ctx.fillStyle=dark?'#D3D5D0':'#C9CCC8';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=dark?'#8C918D':'#6E736F';ctx.stroke();ctx.beginPath();ctx.arc(x,HY,5,0,2*PI);ctx.fillStyle=dark?'#8C918D':'#6E736F';ctx.fill()});
  const hl2=dark?LB:LW;if(hl2.complete)ctx.drawImage(hl2,(PL+PR)/2-70,HY-35.3,140,70.6);
+ ctx.restore();
+ const[bx0,by0,bx1,by1]=G.bb;BOX.knife={poly:[[bx0,by0],[bx1,by0],[bx1,by1],[bx0,by1]].map(([x,y])=>M.transformPoint({x,y})),M,bb:G.bb};
  // przycisk
  ctx.font=`46px ${TXT()}`;ctx.letterSpacing='.46px';const lt=String(S.link||''),tw=ctx.measureText(lt).width,bw=tw+120,bh=107;
- rr(540-bw/2,1350-96-bh,bw,bh,18);ctx.fillStyle='#FCBA63';ctx.fill();ctx.fillStyle='#1A1206';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lt,540,1350-96-bh/2+2);
+ if(lt.trim()){const bx=540-bw/2+P.cta.x,by=1350-96-bh+P.cta.y;
+  rr(bx,by,bw,bh,18);ctx.fillStyle='#FCBA63';ctx.fill();ctx.fillStyle='#1A1206';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lt,bx+bw/2,by+bh/2+2);BOX.cta=[bx,by,bw,bh]}
  ctx.letterSpacing='0px';ctx.textAlign='left';
+ // nakładka (tylko podgląd)
+ if(ov){
+  ctx.save();ctx.strokeStyle='#FCBA63';ctx.lineWidth=2;ctx.setLineDash([8,6]);
+  GUIDE.forEach(g=>{ctx.beginPath();if(g.x!=null){ctx.moveTo(g.x,0);ctx.lineTo(g.x,1350)}else{ctx.moveTo(0,g.y);ctx.lineTo(1080,g.y)}ctx.stroke()});
+  const b=BOX[SEL];if(b){ctx.lineWidth=3;ctx.beginPath();if(b.poly){b.poly.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath()}else ctx.rect(b[0]-10,b[1]-10,b[2]+20,b[3]+20);ctx.stroke()}
+  ctx.restore();
+ }
 }
-let raf=0;function redraw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw();store.set('mjwgen-state',S)})}
+let raf=0;function redraw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw(true);store.set('mjwgen-state',S)})}
+
+/* ---------- przeciąganie ---------- */
+function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*1080,y:(e.clientY-r.top)/r.height*1350}}
+function hit(p){
+ for(const k of ['cta','logo','sub','head']){const b=BOX[k];if(b&&p.x>=b[0]-12&&p.x<=b[0]+b[2]+12&&p.y>=b[1]-12&&p.y<=b[1]+b[3]+12)return k}
+ const K=BOX.knife;if(K){const q=K.M.inverse().transformPoint(p),[a,b,c,d]=K.bb;if(q.x>=a&&q.x<=c&&q.y>=b&&q.y<=d)return 'knife'}
+ return null;
+}
+function center(k){const b=BOX[k];if(!b)return null;if(b.poly){const xs=b.poly.map(p=>p.x);return(Math.min(...xs)+Math.max(...xs))/2}return b[0]+b[2]/2}
+function snap(k){
+ GUIDE=[];draw(false);const c=center(k);
+ if(c!=null&&Math.abs(c-540)<10){S.pos[k].x+=540-c;GUIDE.push({x:540})}
+ else if(['logo','head','sub'].includes(k)){const b=BOX[k];if(b&&Math.abs(b[0]-64)<10){S.pos[k].x+=64-b[0];GUIDE.push({x:64})}}
+}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{const p=pt(e),k=hit(p);select(k);if(!k)return;drag={k,p0:p,o0:{...S.pos[k]}};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';e.preventDefault()});
+cv.addEventListener('pointermove',e=>{const p=pt(e);
+ if(!drag){cv.style.cursor=hit(p)?'grab':'default';return}
+ S.pos[drag.k]={x:Math.round(drag.o0.x+p.x-drag.p0.x),y:Math.round(drag.o0.y+p.y-drag.p0.y)};snap(drag.k);syncPos();redraw()});
+const endDrag=()=>{if(!drag)return;drag=null;GUIDE=[];cv.style.cursor='grab';redraw()};
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+cv.addEventListener('keydown',e=>{if(!SEL)return;const d=e.shiftKey?10:1,m={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,-d],ArrowDown:[0,d]}[e.key];if(e.key==='Escape'){select(null);return}if(!m)return;e.preventDefault();S.pos[SEL].x+=m[0];S.pos[SEL].y+=m[1];syncPos();redraw()});
+function select(k){SEL=k;document.querySelectorAll('.pos').forEach(r=>r.classList.toggle('on',r.dataset.el===k));if(k)cv.focus({preventScroll:true});redraw()}
 
 /* ---------- formularz ---------- */
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.'),last=ks.pop();ks.reduce((a,k)=>a[k],o)[last]=v};
+function syncPaths(){document.querySelectorAll('[data-path]').forEach(i=>{if(document.activeElement!==i)i.value=getP(S,i.dataset.path)})}
+function syncPos(){syncPaths()}
+function posRows(){
+ $('posList').innerHTML=Object.entries(ELS).map(([k,n])=>`<div class="pos${k===SEL?' on':''}" data-el="${k}"><b data-sel="${k}">${n}</b>
+  <input type="number" step="1" data-path="pos.${k}.x" aria-label="${n}: X">
+  <input type="number" step="1" data-path="pos.${k}.y" aria-label="${n}: Y">
+  <button class="btn sm" data-zero="${k}" aria-label="${n}: wróć na miejsce" title="Wróć na miejsce">↺</button></div>`).join('');
+}
 function bladeRows(){
- $('bhint').textContent=S.variant==='single'?'W wariancie „Jedno ostrze” rysowane jest tylko pierwsze ostrze z listy.':'Kąt: od −170° (w lewo) do −10° (w prawo). Ostrza z kątem mniejszym niż −90° wychodzą z lewego końca rękojeści.';
+ const v=S.variant;
+ $('bhint').textContent=v==='single'?'W wariancie „Jedno ostrze” rysowane jest tylko pierwsze ostrze z listy.':v==='closed'?'Scyzoryk zamknięty: ostrza są schowane. Lista zostaje na później.':'Kąt: od −170° (w lewo) do −10° (w prawo). Ostrza z kątem mniejszym niż −90° wychodzą z lewego końca rękojeści.';
  $('blades').innerHTML=S.blades.map((b,i)=>`<div class="brow" data-i="${i}">
-  <div class="tools"><b>Ostrze ${i+1}${S.variant==='single'&&i>0?' (niewidoczne)':''}</b><button class="btn sm" data-act="upB" aria-label="W górę">↑</button><button class="btn sm" data-act="downB" aria-label="W dół">↓</button><button class="btn sm del" data-act="rmB">Usuń</button></div>
+  <div class="tools"><b>Ostrze ${i+1}${(v==='single'&&i>0)||v==='closed'?' (niewidoczne)':''}</b><button class="btn sm" data-act="upB" aria-label="W górę">↑</button><button class="btn sm" data-act="downB" aria-label="W dół">↓</button><button class="btn sm del" data-act="rmB">Usuń</button></div>
   <div class="g2" style="margin-top:8px"><input type="text" data-k="l1" value="${esc(b.l1)}" aria-label="Linia 1" placeholder="Linia 1"><input type="text" data-k="l2" value="${esc(b.l2)}" aria-label="Linia 2" placeholder="Linia 2 (opcjonalnie)"></div>
-  <div class="g3"><select data-k="icon" aria-label="Ikona">${Object.entries(ICONS).map(([k,v])=>`<option value="${k}"${k===b.icon?' selected':''}>${v}</option>`).join('')}</select>
-  <select data-k="shape" aria-label="Kształt">${Object.entries(SHAPES).map(([k,v])=>`<option value="${k}"${k===b.shape?' selected':''}>${v}</option>`).join('')}</select>
+  <div class="g3"><select data-k="icon" aria-label="Ikona">${Object.entries(ICONS).map(([k,n])=>`<option value="${k}"${k===b.icon?' selected':''}>${n}</option>`).join('')}</select>
+  <select data-k="shape" aria-label="Kształt">${Object.entries(SHAPES).map(([k,n])=>`<option value="${k}"${k===b.shape?' selected':''}>${n}</option>`).join('')}</select>
   <input type="number" data-k="ang" min="-170" max="-10" step="1" value="${b.ang}" aria-label="Kąt"></div>
  </div>`).join('');
 }
 function seg(id,key){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(S[key]===b.dataset.v)))}
 function fill(){
- seg('theme','theme');seg('variant','variant');
- $('head').value=S.head;$('hs').value=S.hs;$('sub').value=S.sub;$('link').value=S.link;$('ghost').checked=!!S.ghost;$('ky').value=S.ky||0;
- $('ghost').closest('.chk').style.display=S.variant==='fan'?'':'none';$('autoB').style.display=S.variant==='fan'?'':'none';
- bladeRows();redraw();
+ seg('theme','theme');seg('variant','variant');seg('bg','bg');
+ $('bgRow').hidden=S.bg!=='color';$('bgColor').value=S.bgColor;$('bgHex').textContent=String(S.bgColor).toUpperCase();
+ $('bgHint').textContent=S.bg==='none'?'PNG będzie miał przezroczyste tło (szachownica na podglądzie).':'';
+ $('head').value=S.head;$('sub').value=S.sub;$('link').value=S.link;$('ghost').checked=!!S.ghost;
+ $('ghostRow').hidden=S.variant!=='fan';$('autoB').hidden=S.variant!=='fan';
+ bladeRows();posRows();syncPaths();redraw();
 }
 function autoAngles(){
  const n=S.blades.length,l=Math.ceil(n/2),r=n-l;
  const spread=(c,a,b)=>c===1?[(a+b)/2]:Array.from({length:c},(_,i)=>Math.round(a+(b-a)*i/(c-1)));
  const A=[...spread(l,-154,-102),...spread(r,-78,-26)];S.blades.forEach((b,i)=>b.ang=A[i]);
 }
-['theme','variant'].forEach(id=>$(id).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;S[id]=v;
+['theme','variant','bg'].forEach(id=>$(id).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;S[id]=v;
  if(id==='variant'&&v==='single'&&S.blades[0]&&(S.blades[0].ang<-75||S.blades[0].ang>-10))S.blades[0].ang=-30;
  if(id==='variant'&&v==='fan'&&S.blades.length===1)S.blades[0].ang=-78;
  fill()}));
-[['head','head'],['sub','sub'],['link','link'],['hs','hs'],['ky','ky']].forEach(([id,k])=>$(id).addEventListener('input',e=>{S[k]=e.target.value;redraw()}));
+$('bgColor').addEventListener('input',e=>{S.bgColor=e.target.value;$('bgHex').textContent=e.target.value.toUpperCase();redraw()});
+[['head','head'],['sub','sub'],['link','link']].forEach(([id,k])=>$(id).addEventListener('input',e=>{S[k]=e.target.value;redraw()}));
+document.querySelector('main').addEventListener('input',e=>{const p=e.target.dataset?.path;if(!p)return;let v=parseFloat(e.target.value);if(!Number.isFinite(v))return;
+ const mn=e.target.min!==''?+e.target.min:-Infinity,mx=e.target.max!==''?+e.target.max:Infinity;v=Math.max(mn,Math.min(mx,v));setP(S,p,v);
+ document.querySelectorAll(`[data-path="${p}"]`).forEach(i=>{if(i!==e.target)i.value=v});redraw()});
+$('posList').addEventListener('click',e=>{const z=e.target.closest('[data-zero]')?.dataset.zero;if(z){S.pos[z]={x:0,y:0};syncPaths();redraw();return}const s=e.target.closest('.pos')?.dataset.el;if(s)select(s)});
+$('posList').addEventListener('focusin',e=>{const s=e.target.closest('.pos')?.dataset.el;if(s&&SEL!==s){SEL=s;document.querySelectorAll('.pos').forEach(r=>r.classList.toggle('on',r.dataset.el===s));redraw()}});
+$('knReset').addEventListener('click',()=>{S.knife=clone(BASE.knife);syncPaths();redraw()});
 $('ghost').addEventListener('change',e=>{S.ghost=e.target.checked;redraw()});
 $('blades').addEventListener('input',e=>{const r=e.target.closest('.brow'),k=e.target.dataset.k;if(!r||!k)return;const b=S.blades[+r.dataset.i];
  if(k==='ang'){const v=+e.target.value;if(Number.isFinite(v))b.ang=Math.max(-170,Math.min(-10,v))}else b[k]=e.target.value;redraw()});
@@ -278,16 +392,17 @@ $('blades').addEventListener('click',e=>{const a=e.target.closest('button')?.dat
  if(a==='rmB')B.splice(i,1);if(a==='upB'&&i>0)[B[i-1],B[i]]=[B[i],B[i-1]];if(a==='downB'&&i<B.length-1)[B[i+1],B[i]]=[B[i],B[i+1]];fill()});
 $('addB').addEventListener('click',()=>{if(S.blades.length>=8)return;S.blades.push({l1:'Nowe',l2:'narzędzie',icon:'brak',shape:'knife',ang:-60});if(S.variant==='fan')autoAngles();fill()});
 $('autoB').addEventListener('click',()=>{autoAngles();fill()});
-document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{S=clone(PRESETS[+b.dataset.preset]);fill()}));
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{S=norm(PRESETS[+b.dataset.preset]);SEL=null;fill()}));
+// zerowanie wszystkiego
+let rsT=0;$('resetAll').addEventListener('click',()=>{const b=$('resetAll');
+ if(!rsT){b.textContent='Na pewno? Kliknij ponownie, aby wyzerować';rsT=setTimeout(()=>{rsT=0;b.textContent='Zeruj wszystkie ustawienia'},4000);return}
+ clearTimeout(rsT);rsT=0;b.textContent='Zeruj wszystkie ustawienia';S=norm(PRESETS[0]);SEL=null;GUIDE=[];$('mine').value='';fill();$('msg').textContent='Przywrócono oryginalne ustawienia.'});
 // własne szablony
 function mine(){const T=store.get('mjwgen-templates',[]);$('mine').innerHTML='<option value="">— wybierz —</option>'+T.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');return T}
 let T=mine();
-$('mine').addEventListener('change',e=>{const t=T[+e.target.value];if(e.target.value!==''&&t){S=clone(t.s);fill()}});
-const nameBox=document.createElement('div');nameBox.className='row';nameBox.style.marginTop='8px';nameBox.hidden=true;
-nameBox.innerHTML='<input type="text" id="tname" placeholder="Nazwa szablonu" aria-label="Nazwa szablonu"><button class="btn sm pri" id="tok">Zapisz</button>';
-$('saveT').closest('.box').appendChild(nameBox);
-$('saveT').addEventListener('click',()=>{nameBox.hidden=false;$('tname').value=up(S.link.split('/').pop()||'szablon');$('tname').focus()});
-$('tok').addEventListener('click',()=>{const n=$('tname').value.trim();if(!n)return;T.push({name:n,s:clone(S)});store.set('mjwgen-templates',T);T=mine();$('mine').value=String(T.length-1);nameBox.hidden=true});
+$('mine').addEventListener('change',e=>{const t=T[+e.target.value];if(e.target.value!==''&&t){S=norm(t.s);SEL=null;fill()}});
+$('saveT').addEventListener('click',()=>{$('nameBox').hidden=false;$('tname').value=up(String(S.link).split('/').pop()||'szablon');$('tname').focus()});
+$('tok').addEventListener('click',()=>{const n=$('tname').value.trim();if(!n)return;T.push({name:n,s:clone(S)});store.set('mjwgen-templates',T);T=mine();$('mine').value=String(T.length-1);$('nameBox').hidden=true});
 $('delT').addEventListener('click',()=>{const v=$('mine').value;if(v==='')return;T.splice(+v,1);store.set('mjwgen-templates',T);T=mine()});
 // fonty użytkownika
 async function useFont(fam,buf){try{const f=await new FontFace(fam,buf).load();document.fonts.add(f);USER[fam]=true;return true}catch{return false}}
@@ -295,23 +410,26 @@ const b64=buf=>{let s='';const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=3
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 [['fD','UDisp'],['fT','UTxt']].forEach(([id,fam])=>$(id).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer();
  if(await useFont(fam,buf.slice(0))){const ok=store.set('mjwgen-font-'+fam,b64(buf));$('fmsg').textContent=`Wczytano ${f.name}.`+(ok?'':' Nie udało się go zapamiętać w przeglądarce, wgraj go ponownie przy następnej wizycie.');redraw()}else $('fmsg').textContent='Tego pliku nie da się wczytać jako fontu.'}));
-document.querySelectorAll('[data-fclear]').forEach(b=>b.addEventListener('click',()=>{const fam=b.dataset.fclear;USER[fam]=false;try{localStorage.removeItem('mjwgen-font-'+fam)}catch{}$('fmsg').textContent='Przywrócono font domyślny.';redraw()}));
+document.querySelectorAll('[data-fclear]').forEach(b=>b.addEventListener('click',()=>{const fam=b.dataset.fclear;USER[fam]=false;store.del('mjwgen-font-'+fam);$('fmsg').textContent='Przywrócono font domyślny.';redraw()}));
 // pobieranie
-let DL=null;(async()=>{try{if(typeof claude!=='undefined'&&claude.use)DL=await claude.use('downloads')}catch{}})();
+let DL=null,lastUrl='';(async()=>{try{if(typeof claude!=='undefined'&&claude.use)DL=await claude.use('downloads')}catch{}})();
 $('dl').addEventListener('click',async()=>{
- draw();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)return;
+ draw(false);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));draw(true);if(!blob)return;
  const slug=(String(S.link).split('/').pop()||'grafika').toLowerCase().normalize('NFD').replace(/[^a-z0-9.]+/g,'-').replace(/\.pl$/,'').replace(/^-|-$/g,'')||'grafika';
  const name=`mjwtools-${slug==='mjwtools'?'post':slug}-${S.theme==='dark'?'ciemna':'jasna'}.png`;
- if(DL){try{await DL.save({filename:name,data:blob});$('msg').textContent='Zapisano '+name;$('out').innerHTML='';return}catch(e){if(e&&e.code==='declined'){$('msg').textContent='Anulowano zapis.';return}}}
- const u=URL.createObjectURL(blob);try{const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();$('msg').textContent='Pobrano '+name;$('out').innerHTML='';if(!DL&&location.protocol!=='blob:')return}catch{}$('out').innerHTML=`<img alt="Gotowa grafika" src="${u}">`;$('msg').textContent='Gotowe: kliknij obraz prawym przyciskiem (na telefonie przytrzymaj) i wybierz „Zapisz obraz”.';
+ $('out').innerHTML='';if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(blob);
+ if(DL){try{await DL.save({filename:name,data:blob});$('msg').textContent='Zapisano '+name;$('showRow').hidden=true;return}catch(e){if(e&&e.code==='declined'){$('msg').textContent='Anulowano zapis.';return}}}
+ try{const a=document.createElement('a');a.href=lastUrl;a.download=name;document.body.appendChild(a);a.click();a.remove()}catch{}
+ $('msg').textContent='Pobrano '+name;$('showRow').hidden=false;
 });
+$('showImg').addEventListener('click',()=>{if(!lastUrl)return;$('out').innerHTML=`<img alt="Gotowa grafika" src="${lastUrl}">`;$('msg').textContent='Kliknij obraz prawym przyciskiem (na telefonie przytrzymaj) i wybierz „Zapisz obraz”.'});
 // start
+fill();
 (async()=>{
  for(const fam of ['UDisp','UTxt']){const s=store.get('mjwgen-font-'+fam,null);if(s)await useFont(fam,unb64(s))}
  await fontsReady;await Promise.all([LW,LB].map(i=>i.decode().catch(()=>{})));
- fill();
+ redraw();
 })();
-fill();
 }
 </script>
 </body></html>
